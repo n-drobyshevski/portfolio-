@@ -200,7 +200,7 @@ export const fr: Dict = {
     title: "Tarifs",
     sub: "Prix de départ. Le devis gratuit fixe le prix exact.",
     from: "dès",
-    pick: "Le choix de la plupart de mes clients.",
+    pick: "Le plus complet pour démarrer.",
     rows: {
       onePage: {
         name: "Site d’une page",
@@ -287,7 +287,7 @@ export const fr: Dict = {
   },
   legal: {
     title: "Mentions légales",
-    meta: "[Modèle à compléter avant la mise en ligne.]",
+    meta: "Qui édite ce site, qui l’héberge et comment me joindre.",
     sections: [
       {
         h: "Éditeur du site",
@@ -320,7 +320,7 @@ export const fr: Dict = {
       {
         h: "Données personnelles",
         p: [
-          "Si vous utilisez le formulaire de contact, les informations saisies (nom, adresse e-mail, message) servent uniquement à vous répondre. Elles ne sont ni vendues ni transmises. Pour les consulter, les corriger ou les supprimer, écrivez à {email}."
+          "Si vous utilisez le formulaire de contact, les informations saisies (nom, adresse e-mail, message) servent uniquement à vous répondre. Le service Web3Forms achemine le message jusqu’à ma boîte mail. Vos informations ne sont pas vendues. Pour les consulter, les corriger ou les supprimer, écrivez à {email}."
         ]
       },
       {

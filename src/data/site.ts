@@ -38,7 +38,7 @@ export const site = {
   /** Booking page for the 15-minute call (Cal.com, Calendly, ...). */
   bookingUrl: 'https://cal.com/[your-handle]',
   /** Month projects can start, shown in the imprint and on the cover. */
-  bookingFrom: { en: '[month]', fr: '[mois]' } as L,
+  bookingFrom: { en: 'January', fr: 'janvier' } as L,
   socials: [
     { name: 'Telegram', url: 'https://t.me/ndrobyshevski' },
   ],
@@ -58,17 +58,17 @@ export const site = {
     { id: 'planner', client: { en: 'Planner', fr: 'Planner' }, year: '2026', image: '/work/planner-week.webp' },
     { id: 'skillsoft', client: { en: 'SkillSoft', fr: 'SkillSoft' }, year: '2026', image: '/work/skillsoft-bento.webp' },
     { id: 'arc', client: { en: 'Arc', fr: 'Arc' }, year: '2026', url: 'https://arc-ko.vercel.app/?demo', image: '/work/arc-device.webp' },
-    { id: 'translator', client: { en: 'Telegram translator', fr: 'Traducteur Telegram' }, year: '2026', image: '/work/translator-telegram.svg', leaflet: false },
+    { id: 'translator', client: { en: 'Telegram translator', fr: 'Traducteur Telegram' }, year: '2026', image: '/work/translator-telegram.svg' },
     { id: 'cards', client: { en: 'French Cards', fr: 'Cartes de français' }, year: '2026', image: '/work/cards-flashcard.webp' },
   ] as Project[],
   /** Legal notice details (mentions légales). */
   legal: {
     publisher: 'Nicolai Drobyshevski EI (entrepreneur individuel)',
-    siret: '[SIRET 000 000 000 00000]',
-    address: '[Adresse postale]',
-    phone: '[Téléphone]',
+    siret: 'SIRET 132 680 711 00018, RCS Lille Métropole 132 680 711',
+    address: "Cité Albert Camus, logement V111, boulevard Paul Langevin, 59650 Villeneuve-d'Ascq, France",
+    phone: '+33 6 63 54 04 21',
     director: 'Nicolai Drobyshevski',
-    host: '[Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789, États-Unis]',
+    host: 'Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis, vercel.com',
   },
 };
 

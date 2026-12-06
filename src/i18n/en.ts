@@ -190,7 +190,7 @@ export const en = {
     title: 'Prices',
     sub: 'Starting prices. A free quote fixes the exact one.',
     from: 'from',
-    pick: 'Most of my clients pick this one.',
+    pick: 'The most complete way to start.',
     rows: {
       onePage: {
         name: 'One-page website',
@@ -268,7 +268,7 @@ export const en = {
       },
       {
         h: 'Personal data',
-        p: ['If you use the contact form, the details you give (name, email, message) are used only to answer you. They are not sold or passed on. To see, correct or delete them, write to {email}.'],
+        p: ['If you use the contact form, the details you give (name, email, message) are used only to answer you. The Web3Forms service carries the message to my inbox. Your details are not sold. To see, correct or delete them, write to {email}.'],
       },
       {
         h: 'Cookies',
