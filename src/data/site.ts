@@ -68,7 +68,7 @@ export const site = {
     address: "Cité Albert Camus, logement V111, boulevard Paul Langevin, 59650 Villeneuve-d'Ascq, France",
     phone: '+33 6 63 54 04 21',
     director: 'Nicolai Drobyshevski',
-    host: 'Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis, vercel.com',
+    host: 'Railway Corporation, 548 Market St Suite 68956, San Francisco, CA 94104, États-Unis, railway.com',
   },
 };
 
