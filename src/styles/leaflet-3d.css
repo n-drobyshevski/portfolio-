@@ -51,16 +51,18 @@ html.leaf-3d .dsh { display: block; position: absolute; left: 0; top: 0; width: 
 .dsh--sharp { box-shadow: 0 1px 2px rgb(var(--sh) / .5), 0 10px 22px rgb(var(--sh) / .42); }
 .dsh--soft { background: rgb(var(--sh) / .5); border-radius: 16px; box-shadow: 0 0 44px 22px rgb(var(--sh) / .5); }
 html.leaf-3d .edge { display: block; position: absolute; left: 0; top: 0; width: 3px; height: var(--H); background: var(--crease-dark); opacity: 0; transform-origin: 0 50%; }
+/* the Open tab: pencil blue on the cover's free edge, so it reads as the thing to pull */
 html.leaf-3d .open-tab {
-  position: absolute; left: -18px; top: 50%; z-index: 5; width: 44px; height: 112px; margin-top: -56px;
+  position: absolute; left: -26px; top: 50%; z-index: 5; width: 52px; height: 112px; margin-top: -56px;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 0 0 0 4px;
-  border: 0; border-radius: 4px 0 0 4px; background: var(--paper); color: var(--ink);
-  box-shadow: -1px 0 0 var(--crease-dark), 0 -1px 0 var(--crease), 0 1px 0 var(--crease);
-  font: 600 13px/1 var(--sans); letter-spacing: .02em;
+  border: 0; border-radius: 6px 0 0 6px; background: var(--pencil); color: var(--paper-hi); cursor: pointer;
+  box-shadow: -2px 3px 10px rgb(var(--sh) / .22);
+  font: 600 14px/1 var(--sans); letter-spacing: .02em; transition: background .2s;
 }
 html.leaf-3d .open-tab span { writing-mode: vertical-rl; transform: rotate(180deg); }
-html.leaf-3d .open-tab svg { width: 18px; height: 18px; fill: none; stroke: var(--pencil); stroke-width: 1.6; stroke-linecap: round; }
-html.leaf-3d .open-tab:hover { color: var(--pencil-deep); }
+html.leaf-3d .open-tab svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+html.leaf-3d .open-tab:hover { background: var(--pencil-deep); }
+html.leaf-3d .open-tab:focus-visible { outline-offset: 3px; }
 html.at-poster .face { cursor: zoom-in; }
 /* the paper can be pulled sideways to turn it: the page keeps vertical scrolling and pinch-zoom, the script takes the rest */
 html.leaf-3d { overscroll-behavior-x: none; }
@@ -68,7 +70,50 @@ html.leaf-3d .stage { touch-action: pan-y pinch-zoom; }
 @media (hover: hover) and (pointer: fine) { html.leaf-3d .stage { cursor: grab; } }
 html.page-hold, html.page-hold * { cursor: grabbing !important; }
 html.page-drag, html.page-drag * { -webkit-user-select: none; user-select: none; }
-html.leaf-3d .scroll-hint { display: block; position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); font: 400 12px var(--mono); letter-spacing: .08em; color: var(--ink-soft); white-space: nowrap; }
+/* how to open it: a pill on the desk beside the Open tab (the script places it; under the cover where the desk is narrow) */
+html.leaf-3d .scroll-hint {
+  display: flex; align-items: center; gap: 8px; position: absolute; left: 50%; bottom: 22px; z-index: 6; margin: 0;
+  padding: 9px 16px 9px 12px; border-radius: 999px; background: var(--ink); color: var(--paper-hi);
+  font: 600 14px/1 var(--sans); letter-spacing: .01em; white-space: nowrap; pointer-events: none;
+  box-shadow: 0 1px 2px rgb(var(--sh) / .3), 0 8px 24px rgb(var(--sh) / .22); transform: translateX(-50%);
+}
+html.leaf-3d .scroll-hint--side { bottom: auto; transform: translateY(-50%); }
+html.leaf-3d .scroll-hint--side::after { content: ""; position: absolute; right: -5px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 2px; background: var(--ink); transform: rotate(45deg); }
+.scroll-hint kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 5px; background: rgb(255 255 255 / .15); font: 500 12px/1 var(--mono); }
+.scroll-hint kbd + kbd { margin-left: -4px; }
+.scroll-hint__wheel { width: 16px; height: 24px; flex: none; fill: none; stroke: currentColor; }
+.scroll-hint__wheel rect { stroke-width: 1.6; }
+.scroll-hint__wheel path { stroke-width: 2; stroke-linecap: round; animation: wheel 1.6s var(--ui) infinite; }
+@keyframes wheel { 0% { transform: translateY(0); opacity: 1; } 60% { transform: translateY(5px); opacity: 0; } 100% { opacity: 0; } }
+html.leaf-3d .scroll-hint--pulse { animation: hint-pulse .5s var(--ui); }
+@keyframes hint-pulse { 40% { scale: 1.07; } }
+
+/* the rail at the screen's right edge: one stop per resting place, filled as far as the reader has come */
+html.leaf-3d .rail {
+  display: block; position: fixed; right: 30px; top: 50%; z-index: 22; width: 16px;
+  height: min(440px, calc(100vh - 340px)); transform: translateY(-50%); opacity: 0; transition: opacity .5s var(--ui);
+}
+html.leaf-3d.rail-on .rail { opacity: 1; }
+.rail__track { position: absolute; left: 7px; top: 0; bottom: 0; width: 2px; border-radius: 2px; background: rgb(var(--sh) / .16); }
+.rail__fill { position: absolute; inset: 0; border-radius: 2px; background: var(--desk-pencil); transform: scaleY(0); transform-origin: 50% 0; }
+.rail a { position: absolute; left: -6px; width: 28px; height: 28px; margin-top: -14px; text-decoration: none; color: var(--desk-ink); }
+.rail a::before {
+  content: ""; position: absolute; left: 9px; top: 9px; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--desk); box-shadow: inset 0 0 0 2px var(--desk-ink-soft); transition: transform .3s var(--ui), background .3s, box-shadow .3s;
+}
+.rail a.past::before { background: var(--desk-pencil); box-shadow: inset 0 0 0 2px var(--desk-pencil); }
+.rail a[aria-current]::before { transform: scale(1.35); background: var(--paper-hi); box-shadow: inset 0 0 0 3px var(--desk-pencil); }
+.rail a:hover::before { transform: scale(1.35); }
+.rail a span {
+  position: absolute; right: 32px; top: 50%; padding: 6px 9px; border-radius: 6px; white-space: nowrap; pointer-events: none;
+  font: 600 13px/1 var(--sans); color: var(--ink); background: var(--paper-hi); box-shadow: 0 2px 8px rgb(var(--sh) / .18);
+  opacity: 0; transform: translate(6px, -50%); transition: opacity .25s, transform .25s var(--ui);
+}
+.rail a[aria-current] span, .rail a:hover span, .rail a:focus-visible span { opacity: 1; transform: translate(0, -50%); }
+.rail:hover a:not([aria-current], :hover) span, .rail:focus-within a:not([aria-current], :focus-visible) span { opacity: .75; transform: translate(0, -50%); }
+.rail a:focus-visible { outline: 2px solid var(--desk-pencil); outline-offset: -2px; border-radius: 50%; }
+.rail__left { position: absolute; right: -10px; top: calc(100% + 16px); margin: 0; font: 400 11px/1.3 var(--mono); color: var(--desk-ink-soft); text-align: right; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .scroll-hint__wheel path, html.leaf-3d .scroll-hint--pulse { animation: none; } }
 
 /* face layouts at fixed panel size */
 html.leaf-3d .cover__book { display: none; }

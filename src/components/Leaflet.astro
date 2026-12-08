@@ -39,6 +39,9 @@ const data = {
     motionReduced: d.ui.motionReduced,
     marksOn: fill(d.contents.marks, { state: d.contents.on }),
     marksOff: fill(d.contents.marks, { state: d.contents.off }),
+    railLeft: d.ui.railLeft,
+    railLeftOne: d.ui.railLeftOne,
+    railEnd: d.ui.railEnd,
   },
   folio: d.folio.names,
   works: site.projects.map((p, i) => ({
@@ -92,7 +95,8 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c');
         <div class="edge" aria-hidden="true"></div>
       </div>
     </div>
-    <div class="scroll-hint" aria-hidden="true">{d.ui.scrollHint}</div>
+    <!-- wide screens: how to open it, beside the Open tab until the reader has turned a page once -->
+    <p class="scroll-hint" aria-hidden="true"><svg class="scroll-hint__wheel" viewBox="0 0 16 24"><rect x="1" y="1" width="14" height="22" rx="7"/><path d="M8 6v3"/></svg><span>{d.ui.scrollHint}</span> <kbd>←</kbd><kbd>→</kbd> <span>{d.ui.scrollHintEnd}</span></p>
   </div>
 </main>
 <!-- phone and tablet intro: the closed leaflet waits on the desk until the reader opens it (shown by the script) -->

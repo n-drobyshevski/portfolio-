@@ -25,8 +25,18 @@ const toc = [
   { href: `${home}#prices`, label: d.contents.prices, n: 7 },
   { href: `${home}#contact`, label: d.contents.contact, n: 8 },
 ];
+/* the rail: one stop per place the leaflet comes to rest (the script sets their heights and keeps it up to date) */
+const rail = [
+  { go: 'cover', href: '#cover', label: d.folio.names.cover },
+  { go: 'hello', href: '#about', label: d.folio.names.hello },
+  { go: 'work', href: '#work', label: d.folio.names.work },
+  { go: 'menu', href: '#prices', label: d.ui.railMenu },
+  { go: 'poster', href: '#about', label: d.folio.names.poster },
+  { go: 'reply', href: '#contact', label: d.folio.names.reply },
+];
 ---
 {!loose && <button class="skip" type="button" hidden>{d.ui.skip}</button>}
+
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <filter id="graphite" x="-10%" y="-30%" width="120%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.7" xChannelSelector="R" yChannelSelector="G"/></filter>
@@ -84,6 +94,15 @@ const toc = [
     </details>
   </div>
 </nav>
+
+<!-- wide screens: the rail after the furniture in the tab order, so it does not come before the leaflet's own links -->
+{!loose && (
+  <nav class="rail" aria-label={d.ui.rail}>
+    <span class="rail__track" aria-hidden="true"><span class="rail__fill"></span></span>
+    {rail.map((s) => <a href={s.href} data-go={s.go}><span>{s.label}</span></a>)}
+    <p class="rail__left" aria-hidden="true"></p>
+  </nav>
+)}
 
 <script>
   import '../scripts/tags';

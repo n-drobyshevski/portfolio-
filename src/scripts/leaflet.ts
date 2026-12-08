@@ -37,7 +37,7 @@ interface ShotData { full: string; thumb: string; w: number; h: number; fit: str
 interface Config {
   lang: string;
   email: string;
-  ui: { motionOn: string; motionOff: string; motionReduced: string; marksOn: string; marksOff: string };
+  ui: { motionOn: string; motionOff: string; motionReduced: string; marksOn: string; marksOff: string; railLeft: string; railLeftOne: string; railEnd: string };
   folio: Record<FolioName, string>;
   works: WorkData[];
   dialog: { count: string; caseStudyNote: string; shotLabel: string };
@@ -105,6 +105,7 @@ function init(CFG: Config) {
   const perf = $('.perf'), perfLine = $('.perf__line'), scissors = $('.scissors');
   const odo = $('.odo'), folioName = $('.folio__name'), folioPg = $('.folio__pg'), folioHere = $('.furn__here');
   const live = $('#live'), openTab = $('.open-tab');
+  const rail = $('.rail'), railFill = $('.rail__fill'), railLeft = $('.rail__left'), railStops = $$<HTMLAnchorElement>('.rail a');
 
   /* ---------- the leaflet model ---------- */
   const T = 580; // timeline length in vh of scroll
@@ -125,9 +126,9 @@ function init(CFG: Config) {
     mode: 'leaf' | 'strip' | 'calm' | null; W: number; H: number; Ws: number[]; C: number; sheetW: number; vh: number;
     coverS: number; posterS: number; ct: string; fitFail: string;
     // render caches
-    eo: any; ho: any; tab: any; ap: any;
+    eo: any; ho: any; tab: any; ap: any; rf: any; rc: any; ro: any; hx: any;
   }
-  const S: State = { mode: null, W: 0, H: 0, Ws: [0, 0, 0, 0], C: 0, sheetW: 0, vh: innerHeight / 100, coverS: 1, posterS: .66, ct: '', fitFail: '', eo: null, ho: null, tab: null, ap: null };
+  const S: State = { mode: null, W: 0, H: 0, Ws: [0, 0, 0, 0], C: 0, sheetW: 0, vh: innerHeight / 100, coverS: 1, posterS: .66, ct: '', fitFail: '', eo: null, ho: null, tab: null, ap: null, rf: null, rc: null, ro: null, hx: null };
   const fold = { a12: 176, a23: 179.5, a34: 179.8, flip: 0 };
   const cam = { x: 0, y: 0, s: 1, rx: 0, ry: 0, rz: -1.2, pk: 0 };
   const intro = { dy: 0, s: 1, rx: 0, rz: 0, dx: 0, puff: 0, lift: 0 };
@@ -335,11 +336,33 @@ function init(CFG: Config) {
     if (atPoster !== S.ap) { d.classList.toggle('at-poster', atPoster); S.ap = atPoster; }
     const tabOn = t < 2 && flip < .01 ? '' : 'hidden';
     if (tabOn !== S.tab) { openTab.style.visibility = tabOn; S.tab = tabOn; }
-    const ho = clamp(0, 1, 1 - t / 12);
-    if (ho !== S.ho) { hint.style.opacity = String(ho); S.ho = ho; }
+    // the hint shows on the closed cover until the reader has turned a page once, and fades as the scroll starts
+    const ho = introDone && !turned ? clamp(0, 1, 1 - t / 12) : 0;
+    if (ho !== S.ho) { hint.style.opacity = String(ho); hint.style.visibility = ho ? '' : 'hidden'; S.ho = ho; }
+    if (ho && S.hx === null && t < 1 && !peek.v && !bv) placeHint();
     // the folio follows the paper: once the cover has turned past halfway, the reader is on About
-    const lab = labelAt(t);
-    setFolio(lab === 'cover' && a12 < 90 ? 'hello' : lab);
+    const lab = labelAt(t), at = lab === 'cover' && a12 < 90 ? 'hello' : lab;
+    setFolio(at);
+    if (introDone && at !== 'cover' && !nudgeTl) markTurned();
+    // the rail at the screen's edge: how far along the leaflet the reader is, and how much is left
+    const ro = introDone;
+    if (ro !== S.ro) { d.classList.toggle('rail-on', ro); S.ro = ro; }
+    const rf = Math.round(clamp(0, 1, t / T) * 1000) / 1000;
+    if (rf !== S.rf) { railFill.style.transform = `scaleY(${rf})`; railStops.forEach(a => a.classList.toggle('past', LABELS[a.dataset.go as LabelName] <= t + 1)); S.rf = rf; }
+    if (at !== S.rc) { setRail(at as LabelName); S.rc = at; }
+  }
+  function setRail(at: LabelName) {
+    railStops.forEach(a => { if (a.dataset.go === at) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); });
+    const n = ORDER.length - 1 - ORDER.indexOf(at);
+    railLeft.textContent = n > 1 ? fill(CFG.ui.railLeft, { n }) : n === 1 ? CFG.ui.railLeftOne : CFG.ui.railEnd;
+  }
+  /* the hint sits on the desk beside the Open tab, pointing at it; where the desk is too narrow, under the cover */
+  function placeHint() {
+    const b = face.cover.el.getBoundingClientRect(), w = hint.offsetWidth, x = b.left - 44 - w;
+    S.hx = x;
+    if (x < 24) { hint.classList.remove('scroll-hint--side'); hint.style.left = hint.style.top = ''; return; }
+    hint.classList.add('scroll-hint--side');
+    hint.style.left = Math.round(x) + 'px'; hint.style.top = Math.round(b.top + b.height / 2) + 'px';
   }
   type ShadowEl = HTMLElement & { __tf?: string | null; __w?: string | null; __o?: string | null };
   function writeShadow(el: ShadowEl, a: number, b: number, o: number, z: number) {
@@ -439,6 +462,23 @@ function init(CFG: Config) {
   }
   $('.folio__prev').addEventListener('click', () => step(-1));
   $('.folio__next').addEventListener('click', () => step(1));
+  /* the arrow keys turn one page, as the folio's arrows do (not while typing, nor in the project pop-up, which has its own) */
+  addEventListener('keydown', e => {
+    if (S.mode !== 'leaf' || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    if (dlg.open || (e.target as Element).closest?.('input, textarea, select, [contenteditable]')) return;
+    e.preventDefault();
+    step(e.key === 'ArrowRight' ? 1 : -1);
+  });
+  /* the rail's stops jump through the folds (the poster has no id of its own, so the stops say where they go) */
+  railStops.forEach(a => { a.style.top = (LABELS[a.dataset.go as LabelName] / T * 100) + '%'; });
+  rail.addEventListener('click', e => {
+    const a = (e.target as Element).closest('a');
+    if (!a || S.mode !== 'leaf') return;
+    e.preventDefault(); e.stopPropagation();
+    closeContents(true);
+    goTo(a.dataset.go as LabelName);
+  });
 
   /* in-page links become jumps through the folds */
   document.addEventListener('click', e => {
@@ -712,7 +752,7 @@ function init(CFG: Config) {
     camera.style.left = Math.round(innerWidth / 2) + 'px';
     camera.style.top = Math.round(stage.clientHeight / 2) + 'px';
     FACES.forEach(f => { f.tf = null; f.op = null; f.sh = null; f.ck = null; });
-    S.ct = ''; S.eo = S.ho = S.tab = S.ap = null;
+    S.ct = ''; S.eo = S.ho = S.tab = S.ap = S.rf = S.rc = S.ro = S.hx = null;
     master = buildMaster();
     st = ScrollTrigger.create({
       trigger: wrap, start: 'top top', end: 'bottom bottom', animation: master, scrub: .8,
@@ -744,6 +784,7 @@ function init(CFG: Config) {
       if (opts.first) introLeaf(); else { setDrawn('cover'); introDone = true; }
     }
     render();
+    armNudge(); // waits out the drop and the first lift by itself
   }
 
   /* ---------- intro on wide screens: the leaflet is dropped on the desk ---------- */
@@ -817,7 +858,7 @@ function init(CFG: Config) {
       .to(peek, { v: 0, duration: .25, ease: 'sine.inOut' });
     ev.forEach(n => addEventListener(n, stop, { capture: true, passive: true }));
   }
-  function stopLift() { if (liftTl) { liftTl.kill(); liftTl = null; } peek.v = 0; }
+  function stopLift() { if (liftTl) { liftTl.kill(); liftTl = null; } if (nudgeTl) { nudgeTl.kill(); nudgeTl = null; } clearTimeout(idleT); peek.v = 0; }
 
   /* the Skip button exists only while the intro plays; afterwards it would be a dead control */
   const skipBtn = $('.skip');
@@ -840,6 +881,48 @@ function init(CFG: Config) {
   openTab.addEventListener('focus', () => { if (canPeek()) setPeek(true); });
   openTab.addEventListener('blur', () => setPeek(false));
   openTab.addEventListener('click', () => { setPeek(false); goTo('hello', { dur: 1.1 }); });
+
+  /* the idle nudge. A reader who has not opened the leaflet yet gets reminded that it opens: after a few seconds with
+     nothing happening the cover lifts its free edge a little and the hint pulses, twice more with less each time and
+     longer between. Once the reader has turned a page (by any means) it is quiet for good, on later visits too. */
+  const TURNED = 'leaflet-turned';
+  let turned = false;
+  try { turned = localStorage.getItem(TURNED) === '1'; } catch { /* ignore */ }
+  function markTurned() {
+    if (turned) return;
+    turned = true; clearTimeout(idleT);
+    try { localStorage.setItem(TURNED, '1'); } catch { /* ignore */ }
+  }
+  const NUDGE_AMP = [20, 15, 11], NUDGE_WAIT = [4000, 8000, 12000];
+  let idleT = 0, nudges = 0, nudgeTl: gsap.core.Timeline | null = null;
+  function armNudge() {
+    clearTimeout(idleT);
+    if (turned || S.mode !== 'leaf' || mmReduce.matches || nudges >= NUDGE_AMP.length) return;
+    idleT = window.setTimeout(nudge, NUDGE_WAIT[nudges]);
+  }
+  function nudge() {
+    if (turned || S.mode !== 'leaf' || !master) return;
+    // only on the closed cover at rest, with nothing else moving it and nothing else open
+    if (!introDone || liftTl || peekOn || drag || scrollTw || glide.on || master.time() > 1 || scrollY > 2 || dlg.open || document.hidden) { armNudge(); return; }
+    const a = NUDGE_AMP[nudges++];
+    hint.classList.remove('scroll-hint--pulse'); void hint.offsetWidth; hint.classList.add('scroll-hint--pulse');
+    nudgeTl = gsap.timeline({ onUpdate: render, onComplete: () => { nudgeTl = null; render(); armNudge(); } })
+      .to(peek, { v: a, duration: .6, ease: 'power2.inOut' })
+      .to(peek, { v: 0, duration: .5, ease: 'power2.in' }, '+=.3')
+      .to(peek, { v: 2, duration: .14, ease: 'sine.out' })
+      .to(peek, { v: 0, duration: .22, ease: 'sine.inOut' });
+  }
+  function stopNudge() {
+    if (!nudgeTl) return;
+    nudgeTl.kill(); nudgeTl = null;
+    if (!peekOn) gsap.to(peek, { v: 0, duration: .25, ease: 'power2.out', onUpdate: render, onComplete: render });
+  }
+  // anything the reader does puts the cover down and starts the wait again (a hand on the paper takes the edge from here)
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(n => addEventListener(n, e => {
+    if (e.type === 'keydown' && (e as KeyboardEvent).key === 'Tab') return;
+    stopNudge(); armNudge();
+  }, { capture: true, passive: true }));
+  addEventListener('scroll', () => { if (!turned) armNudge(); }, { passive: true });
 
   /* after the phone intro: a small note that the leaflet goes on below; it leaves at the first scroll */
   function showScrollCue() {
@@ -1110,7 +1193,7 @@ function init(CFG: Config) {
       geometry();
       if (fontsReady && !fitCheck()) { S.fitFail = geoKey(); m = 'strip'; }
     }
-    if (m !== 'leaf') { d.classList.remove('leaf-3d'); d.style.removeProperty('--ts'); }
+    if (m !== 'leaf') { d.classList.remove('leaf-3d', 'rail-on'); d.style.removeProperty('--ts'); }
     S.mode = m;
     d.classList.toggle('strip', m === 'strip');
     d.classList.toggle('calm', m === 'calm');

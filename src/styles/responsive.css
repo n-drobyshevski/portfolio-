@@ -210,7 +210,6 @@ html.leaf-3d .imprint { display: flex; align-items: baseline; gap: 14px; }
 .lang[aria-current="true"], .motion b { color: var(--desk-ink); }
 .lang:hover, .motion:hover { color: var(--desk-pencil-deep); }
 .imprint :focus-visible, .controls :focus-visible { outline-color: var(--desk-pencil); }
-html.leaf-3d .scroll-hint { color: var(--desk-ink-soft); }
 @media (min-width: 1100px) {
   .folio { color: var(--desk-ink-soft); }
   .folio__btn, .folio__label b { color: var(--desk-ink); }
