@@ -21,3 +21,17 @@ Animated prototypes: A's print feel with calmer colours, no header bar, the stru
 - `index.html` is the overview page published as a claude.ai Artifact. It has no `<!doctype>` because the Artifact host wraps it.
 
 All copy in `[brackets]` is a placeholder for real content (photo, projects, prices, city).
+
+## Round 4 (`round4/`)
+
+Desktop cues showing that the closed leaflet has more inside. Open `round4/index.html` for the proofs and notes. `r4-leaflet-cues.html` is `leaflet-made-properly.html` with one change, picked with `?v=tabs|rail|both`. Add `&clean` to hide the mockup bar.
+
+- **Index tabs:** paper tabs stick out from under the sheet's edge, one per section.
+- **Progress rail:** a six-stop rail at the screen's right edge that fills as you scroll.
+- **Both:** the two together.
+
+Every variant also has:
+- a hint chip beside the Open tab
+- an idle nudge that lifts the next edge until the reader turns a page themselves
+- ← → page turning
+- a stronger Open tab
