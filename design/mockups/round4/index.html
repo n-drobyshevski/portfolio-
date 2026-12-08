@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Round Four: showing there is more inside</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap">
+<style>
+  :root { --bed: #DCDBD3; --paper: #F2F0EA; --ink: #23262B; --muted: #51555C; --blue: #3D5588; --rule: #B4B3AA;
+    --display: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif; --body: "Newsreader", Georgia, serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bed); color: var(--ink); font: 18px/1.5 var(--body); padding: 0 16px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 56px 0 72px; display: flex; flex-direction: column; gap: 40px; }
+  header { max-width: 720px; display: flex; flex-direction: column; gap: 12px; }
+  .label { font: 600 13px var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  h1 { margin: 0; font: 800 clamp(36px, 6vw, 60px)/.98 var(--display); letter-spacing: -.03em; }
+  h2 { margin: 0; font: 700 26px/1.1 var(--display); letter-spacing: -.01em; }
+  p { margin: 0; } header p, .notes p { color: var(--muted); max-width: 64ch; }
+  .shared { background: var(--paper); padding: 20px 24px; display: flex; flex-direction: column; gap: 8px; }
+  .shared ul { margin: 0; padding-left: 20px; color: var(--muted); }
+  ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 28px; }
+  .proof { background: var(--paper); padding: 20px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 10px 30px rgb(0 0 0 / .06); }
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+  .shots img { width: 100%; height: auto; display: block; border: 1px solid var(--rule); }
+  .notes { display: flex; flex-direction: column; gap: 8px; }
+  a.open { align-self: flex-start; font: 600 15px var(--display); color: var(--paper); background: var(--blue); padding: 10px 16px; text-decoration: none; }
+  a.open:hover { background: var(--ink); }
+  .pro { color: #2F5D3A; } .con { color: #8A3B32; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="label">Round four · desktop leaflet</span>
+    <h1>Showing there is more inside</h1>
+    <p>The closed cover reads as the whole site. These proofs try out a cue that stays on screen, so the reader can see there are pages inside and how many. Each one is the approved <i>Made properly</i> prototype with one change. The bar at the top switches variant, plays the nudge and resets the hints.</p>
+  </header>
+  <section class="shared">
+    <h2>In every variant</h2>
+    <ul>
+      <li><b>Hint chip</b> on the desk, pointing at the Open tab: “Scroll, drag or ← → to open”. It replaces the 12px grey “Scroll to open”.</li>
+      <li><b>Idle nudge.</b> After 4 s with nothing happening, the edge that turns next lifts and settles. It repeats twice more, smaller and further apart. It stops for good once the reader has turned a page themselves (kept in localStorage).</li>
+      <li><b>← → keys</b> turn one page.</li>
+      <li><b>Open tab</b> in pencil blue instead of paper on paper.</li>
+    </ul>
+  </section>
+  <ol>
+    <li class="proof">
+      <h2>A · Index tabs</h2>
+      <div class="shots"><img src="img/tabs-cover.jpg" alt="Closed cover with five paper index tabs on its right edge and a hint chip beside the Open tab"><img src="img/tabs-cover-nudge.jpg" alt="The cover lifting during the idle nudge"><img src="img/tabs-work.jpg" alt="The Work spread with the Work tab pulled forward"></div>
+      <div class="notes">
+        <p>Paper tabs stick out from under the sheet's edge, one per section. The current one pulls forward with a pencil mark. They show on flat views only and hide while the paper is in the air or on the tilted poster.</p>
+        <p class="pro">+ Part of the object: it says “there are sections inside” before anyone reads a word. It doubles as navigation.</p>
+        <p class="con">− It repeats the Work and Prices desk tags. Services and Prices share one spread, so both point there.</p>
+      </div>
+      <a class="open" href="r4-leaflet-cues.html?v=tabs">Open proof A</a>
+    </li>
+    <li class="proof">
+      <h2>B · Progress rail</h2>
+      <div class="shots"><img src="img/rail-cover.jpg" alt="Closed cover with a six-stop rail at the right edge of the screen"><img src="img/rail-work.jpg" alt="Work spread; the rail is filled to its third stop"></div>
+      <div class="notes">
+        <p>A slim rail at the screen's right edge. It fills as you scroll, with one stop per rest and a “N more stops” count below.</p>
+        <p class="pro">+ Shows that it is long and how far along you are. People know the pattern from scrollytelling.</p>
+        <p class="con">− Interface rather than paper, and far from where the eye is.</p>
+      </div>
+      <a class="open" href="r4-leaflet-cues.html?v=rail">Open proof B</a>
+    </li>
+    <li class="proof">
+      <h2>C · Both</h2>
+      <div class="shots"><img src="img/both-cover.jpg" alt="Tabs and rail together on the closed cover"><img src="img/both-work.jpg" alt="Tabs and rail together on the Work spread"></div>
+      <div class="notes"><p>Strongest signal, but two place-finders plus the folio is one too many.</p></div>
+      <a class="open" href="r4-leaflet-cues.html?v=both">Open proof C</a>
+    </li>
+  </ol>
+</div>
+</body>
+</html>
