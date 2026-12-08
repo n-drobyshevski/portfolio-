@@ -33,6 +33,8 @@ export const site = {
   region: 'France',
   email: 'nicolai.drobyshevski@pm.me',
   telegram: { handle: '@ndrobyshevski', url: 'https://t.me/ndrobyshevski' },
+  /** wa.me link: the number in international format, digits only. */
+  whatsapp: { label: '+33 6 63 54 04 21', url: 'https://wa.me/33663540421' },
   /** Web3Forms access key (public by design). Get one at web3forms.com; PUBLIC_WEB3FORMS_KEY overrides it. */
   web3formsKey: '5062091b-6b4c-42be-822a-410df0accc90',
   /** Booking page for the 15-minute call (Cal.com, Calendly, ...). */
@@ -41,6 +43,7 @@ export const site = {
   bookingFrom: { en: 'January', fr: 'janvier' } as L,
   socials: [
     { name: 'Telegram', url: 'https://t.me/ndrobyshevski' },
+    { name: 'WhatsApp', url: 'https://wa.me/33663540421' },
   ],
   languages: { en: 'English, French, Russian', fr: 'Français, anglais, russe' } as L,
   replyTime: { en: 'within 48 hours', fr: 'sous 48 heures' } as L,

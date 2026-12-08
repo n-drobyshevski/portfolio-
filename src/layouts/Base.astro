@@ -44,7 +44,8 @@ const other = otherLocale(locale);
 const real = (v: string) => (v && !v.includes('[') ? v : undefined);
 const homeUrl = abs(localePath(locale));
 const city = real(site.city[locale]);
-const sameAs = site.socials.map((s) => real(s.url)).filter(Boolean);
+// profiles only: a wa.me chat link is not a page about the business
+const sameAs = site.socials.filter((s) => !s.url.includes('wa.me')).map((s) => real(s.url)).filter(Boolean);
 const business = {
   '@type': 'ProfessionalService',
   '@id': abs('/') + '#business',
