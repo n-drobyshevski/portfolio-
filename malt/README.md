@@ -9,5 +9,6 @@ The translator Mini App screens are the real Mini App (tg_translator_v2, branch 
 - cards/
 - translator/
 - arc/
+- site/ (this site)
 
 00.jpg is the cover of each deck.
